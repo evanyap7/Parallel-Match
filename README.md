@@ -4,7 +4,7 @@ Microsoft x Premier League "Inside the Game" developer hackathon entry.
 
 A fan taps a contestable moment (foul, offside, card, penalty, substitution) and asks *"what if that wasn't a foul?"* The screen splits into the real match and an alternate one, backed by Monte Carlo re-simulation and precedent from the league's own history.
 
-**[Demo video (under 2 min)](https://youtu.be/Qt4DRwWWmOo)** · **[Live demo](https://pm-web.agreeableflower-13af161d.japaneast.azurecontainerapps.io/)** (no login). Pick English, then match **WES v COP** and ask *"what if that was not a penalty?"* at 56'.
+**[Demo video (under 2 min)](https://youtu.be/Qt4DRwWWmOo)**. The hosted demo from the submission is offline. To try it, [run it locally](#run-it), pick English, then match **WES v COP** and ask *"what if that was not a penalty?"* at 56'.
 
 ![Parallel Match: a 56th-minute penalty on the key-moments timeline, original and alternate timelines side by side](docs/screenshot.png)
 
@@ -38,9 +38,9 @@ All numbers and moment-finding stay in plain code. Agents only phrase them, and 
 
 | Service | Used for | Status |
 |---|---|---|
-| Microsoft Agent Framework + Azure AI Foundry | Narrator, Law Explainer, Historian, Fact-Checker; managed identity, guardrails, template fallback | Live (`gpt-4.1-mini`) |
-| MCP | Season precedent as tools (`history_query`, `season_summary`) | Live |
-| Azure Container Apps | Four apps: front end, simulator API, agents API, MCP server | Live, Japan East |
+| Microsoft Agent Framework + Azure AI Foundry | Narrator, Law Explainer, Historian, Fact-Checker; managed identity, guardrails, template fallback | Deployed for the submission (`gpt-4.1-mini`) |
+| MCP | Season precedent as tools (`history_query`, `season_summary`) | Deployed for the submission |
+| Azure Container Apps | Four apps: front end, simulator API, agents API, MCP server | Deployed for the submission, Japan East |
 | Microsoft Fabric | Season tables and precedent query in SQL | Ready, not loaded for this submission |
 
 The interface ships in **18 languages** (Arabic laid out right to left), and a test fails if any language misses a key.
@@ -51,7 +51,7 @@ The interface ships in **18 languages** (Arabic laid out right to left), and a t
 | Question | Answer |
 |---|---|
 | Is it football-like? | Over 360 matches: 2.78 goals, 27.4 shots, 82% pass accuracy, 24.4 fouls, 3.2 yellows per match. All 16 metrics fall inside approximate top-flight ranges ([report](reports/realism_v1.md)). A sanity band, not measured truth. |
-| How fast? | A full match simulates in about 60 ms. 200 rollouts take 2 to 4 s on 8 workers. Featured moments are precomputed at 500 rollouts and return in about 1 s live. A fresh fork on the single-CPU deployed API takes about 25 s, so try featured moments first. |
+| How fast? | A full match simulates in about 60 ms. 200 rollouts take 2 to 4 s on 8 workers. Featured moments are precomputed at 500 rollouts and returned in about 1 s on the deployed app. A fresh fork on the single-CPU deployed API took about 25 s, so the demo pointed to featured moments first. |
 | Neutral about officials? | Decisions are explained against the Law of the Game with the measured margin. Nothing says a referee or player "got it wrong". |
 | Known limits | Event-level model, not physics. Positions derive from formations. Precedent compares different matches, so it carries confounding; the paired simulation is the cleaner estimate. |
 </details>
