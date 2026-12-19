@@ -82,7 +82,7 @@ the code, not lines ever written.
   lines), the Match Desk (`agents/desk.py`), translation (`agents/translate.py`),
   and most of the front end as it stands (about 10,400 of 12,500 lines in
   `frontend/src`), built on Uwais's viewer.
-- **Jiawei (JWHaan):** the phrasing agents (Narrator, Law Explainer, Historian,
+- **Jia Wei (JWHaan):** the phrasing agents (Narrator, Law Explainer, Historian,
   Intervention Parser), `agents/guardrails.py`, the Foundry and Agent Framework
   provider (`agents/provider.py`), the MCP history server (`mcp_history/`) and
   the Azure deployment (`deploy/`, `docs/deployment.md`).
