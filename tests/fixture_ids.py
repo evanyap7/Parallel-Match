@@ -27,7 +27,6 @@ FOUL = _first(lambda e: e["type"] == "foul" and e.get("call") == "free_kick"
               and e.get("contestable") and abs(e["margin"]) < 0.05)
 # A flagged offside with the attacker beyond the line.
 OFFSIDE = _first(lambda e: e["type"] == "offside" and e["margin"] > 0)
-# A borderline challenge where play went on.
 NO_FOUL = _first(lambda e: e["type"] == "tackle" and e.get("call") == "no_foul")
 
 
