@@ -156,8 +156,6 @@ class _Step:
         self._pos = [None, None]
         self._line = [None, None]
 
-    # ---- helpers ---------------------------------------------------------
-
     def player(self, t, i):
         return self.ctx.clubs[t].squad[i]
 
@@ -209,8 +207,6 @@ class _Step:
         if f is not None and f[0] == self.st.step and f[1] == key:
             return f[2]
         return default
-
-    # ---- derived positions ----------------------------------------------
 
     def positions(self, t):
         """[(squad_idx, ax, y, role)] for team t's on-pitch players, in t's frame."""
@@ -292,8 +288,6 @@ class _Step:
     def xy(self):
         return (self.st.ball_x, self.st.ball_y)
 
-    # ---- main dispatch ---------------------------------------------------
-
     def run(self) -> list[Event]:
         st = self.st
         pre = self.forced("pre", None)
@@ -336,8 +330,6 @@ class _Step:
             self.emit("full_time")
             st.finished = True
 
-    # ---- fork pre-actions ------------------------------------------------
-
     def apply_pre(self, pre):
         """State changes a fork makes at the start of its step. Consumes no
         random draws, so the rest of the step stays paired with the original."""
@@ -363,8 +355,6 @@ class _Step:
             self.emit("tactical_change", t, None, set=dict(pre["set"]))
         else:
             raise ValueError(f"unknown pre-action {kind!r}")
-
-    # ---- substitutions ---------------------------------------------------
 
     def maybe_sub(self, t, at_half_time=False):
         st = self.st
@@ -401,8 +391,6 @@ class _Step:
         if st.poss == t and st.carrier == off:
             st.carrier = on
         self.emit("substitution", t, on, off=self.pid(t, off), law=LAWS["substitution"])
-
-    # ---- restarts --------------------------------------------------------
 
     def restart(self):
         st, rng = self.st, self.rng
@@ -451,8 +439,6 @@ class _Step:
                 self.shot(t, o, taker[0], kind="free_kick", xg_scale=0.55)
         elif kind == "penalty":
             self.penalty(t, o)
-
-    # ---- open play -------------------------------------------------------
 
     def open_play(self):
         st, rng = self.st, self.rng
@@ -634,8 +620,6 @@ class _Step:
             st.restart = ("penalty", t, abs_x(t, PITCH_L - 11.0), GOAL_Y)
         else:
             st.restart = ("free_kick", t, st.ball_x, st.ball_y)
-
-    # ---- shots -----------------------------------------------------------
 
     def xg(self, t, o, c, dist, y):
         angle = max(0.25, 1.0 - abs(y - GOAL_Y) / 40.0)

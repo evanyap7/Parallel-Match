@@ -97,7 +97,7 @@ def _rates(rs: list[dict]) -> dict:
             "goal_10": round(sum(r["att_goal_10"] for r in rs) / n, 3)}
 
 
-# ---- the season table, single source for every precedent number ------------
+# the season table, single source for every precedent number
 
 def build_season_rows() -> list[dict]:
     from . import season
@@ -123,8 +123,6 @@ def season_rows() -> list[dict]:
         return json.loads(ROWS_PATH.read_text())
     return build_season_rows()
 
-
-# ---- precedent --------------------------------------------------------------
 
 def history_for(match_id: str, event_id: str, rows: list[dict] | None = None) -> dict | None:
     """Precedent for one contestable moment in the real season. This is the
