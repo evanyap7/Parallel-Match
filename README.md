@@ -78,8 +78,8 @@ cd frontend && npm install && npm run dev                         # React + Vite
 A team of three. Line counts are from `git blame` at e92e419: lines still in
 the code, not lines ever written.
 
-- **Evan Yap:** the simulator and fork engine (`parallel_match/`, about 3,600
-  lines), the Match Desk (`agents/desk.py`), translation (`agents/translate.py`),
+- **Evan Yap:** the simulator and fork engine (`parallel_match/`, about 2,500
+  lines of Python, or about 3,600 counting the season data file), the Match Desk (`agents/desk.py`), translation (`agents/translate.py`),
   and most of the front end as it stands (about 10,400 of 12,500 lines in
   `frontend/src`), built on Uwais's viewer.
 - **Jia Wei (JWHaan):** the phrasing agents (Narrator, Law Explainer, Historian,
