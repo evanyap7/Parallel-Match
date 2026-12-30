@@ -84,7 +84,6 @@ def main():
                 continue
             check(mid, label, change, e["id"])
         check(mid, "unavailable", {"type": "unavailable", "team": away, "player": f"{away[0]}9"}, None)
-        # Invalid changes must be refused cleanly.
         check(mid, "bad type", {"type": "teleport"}, ev[10]["id"], expect=422)
         check(mid, "flip on goal kick", {"type": "flip_call"},
               first(lambda e: e["type"] == "goal_kick")["id"], expect=422)

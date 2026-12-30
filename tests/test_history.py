@@ -30,7 +30,6 @@ class HistoryForTest(unittest.TestCase):
         h = history.history_for(self.called_foul["match_id"], self.called_foul["event_id"])
         if not h["enough_precedent"]:
             self.skipTest("not enough precedent for this moment")
-        # Flipping a given call: shift = win(not given) - win(given).
         expected = round(h["when_not_given"]["win"] - h["when_given"]["win"], 3)
         self.assertAlmostEqual(h["history_shift_att_win"], expected, places=3)
 
