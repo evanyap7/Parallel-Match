@@ -36,8 +36,6 @@ class ForkError(ValueError):
     """The requested change does not apply to the chosen moment."""
 
 
-# ---- replay -----------------------------------------------------------------
-
 def state_before(home: Club, away: Club, seed: int, match_id: str, target_step: int):
     """(ctx, state after step target_step - 1, events produced so far)."""
     ctx, st = new_match(home, away, seed, match_id)
@@ -53,8 +51,6 @@ def find_event(rec: MatchRecord, event_id: str):
             return e
     raise ForkError(f"no event {event_id!r} in match {rec.match_id}")
 
-
-# ---- changes ----------------------------------------------------------------
 
 def _team(ctx: Context, code: str) -> int:
     for i, c in enumerate(ctx.clubs):
@@ -172,8 +168,6 @@ def resolve_change(ctx: Context, st: MatchState, rec: MatchRecord, ev, change: d
     raise ForkError(f"unknown change type {ct!r}")
 
 
-# ---- rollouts ---------------------------------------------------------------
-
 def rollout_seed(seed: int, fork_at: int, r: int) -> int | None:
     """Rollout 0 keeps the match seed; others get a derived seed."""
     if r == 0:
@@ -234,8 +228,6 @@ def run_pairs(ctx, st0, force, n: int, workers: int):
         out.extend(part)
     return out, seeds
 
-
-# ---- summary ----------------------------------------------------------------
 
 def _res(score) -> int:
     return 0 if score[0] > score[1] else (1 if score[0] == score[1] else 2)
@@ -329,8 +321,6 @@ def fork(home: Club, away: Club, seed: int, match_id: str, event_id: str | None,
                    "total_s": round(time.perf_counter() - t0, 2), "workers": workers},
     }
 
-
-# ---- moments ----------------------------------------------------------------
 
 def moments(rec: MatchRecord) -> list[dict]:
     """Moments a fan can tap, each with the changes it supports."""

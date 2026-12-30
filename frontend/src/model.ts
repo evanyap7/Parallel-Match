@@ -156,8 +156,6 @@ export function alternateEvents(
   return [...prefix, ...result.alternate.timeline];
 }
 
-// ---- view helpers ---------------------------------------------------------
-
 /** How much a fan is likely to care about a moment (higher first). */
 export function momentPriority(e: MatchEvent): number {
   if (e.type === "goal") return 10;

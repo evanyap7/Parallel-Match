@@ -147,7 +147,6 @@ abbr {
   color: var(--text-muted);
 }
 
-/* ---- shell ---- */
 .topbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -378,7 +377,6 @@ main {
   right: 14px;
 }
 
-/* ---- match header: broadcast scoreline ---- */
 .match-header {
   position: relative;
   padding: 28px 0 24px;
@@ -454,7 +452,6 @@ select {
   font-size: 14px;
 }
 
-/* ---- panels ---- */
 .panel,
 .card {
   min-width: 0;
@@ -508,7 +505,6 @@ select {
   gap: var(--gap);
 }
 
-/* ---- pitch ---- */
 .pitch-panel {
   min-width: 0;
   overflow: hidden;
@@ -667,7 +663,6 @@ select {
   color: var(--text-muted);
 }
 
-/* ---- transport ---- */
 .transport {
   margin-top: var(--gap);
   padding: 14px 18px 12px;
@@ -774,7 +769,6 @@ select {
   color: var(--text-muted);
 }
 
-/* ---- fan: key moment ribbon ---- */
 .ribbon {
   margin-bottom: var(--gap);
   padding: 18px 22px 10px;
@@ -904,7 +898,6 @@ select {
   color: #ffffffcc;
 }
 
-/* ---- fan: stage, call card, verdict ---- */
 .fan-stage {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
@@ -1532,7 +1525,6 @@ table.data .muted {
   text-underline-offset: 3px;
 }
 
-/* ---- responsive ---- */
 @media (max-width: 1180px) {
   .an-top {
     grid-template-columns: 1fr;
@@ -1662,7 +1654,6 @@ table.data .muted {
   white-space: nowrap;
 }
 
-/* ---- language gate ---- */
 .lang-gate {
   min-height: 100vh;
   display: grid;

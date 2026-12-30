@@ -46,7 +46,7 @@ def match_seed(world: int, n: int, k: int = 0) -> int:
     return int(hash_unit(world, n, k, 0x5EA5) * (1 << 62))
 
 
-# ---- story detectors: return a score (higher is better) or None ------------
+# story detectors: return a score (higher is better) or None
 
 def _goals(rec):
     return [e for e in rec.events if e.type == "goal"]
