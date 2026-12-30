@@ -232,12 +232,10 @@ def run(fork: dict, match: dict | None, event: dict, provider: ChatProvider | No
     trace = Trace()
     model = not isinstance(provider, TemplateProvider)
 
-    # 1. Producer
     t = trace.now_ms()
     plan = _plan(fork, event, precedent_fn is not None)
     trace.add("producer", "ok", t, plan=plan)
 
-    # 2. Specialists, in parallel
     results: dict[str, dict] = {}
     precedent_source = None
 
@@ -292,7 +290,6 @@ def run(fork: dict, match: dict | None, event: dict, provider: ChatProvider | No
         references["historian"] = historian.template(results["historian"]["facts"])
         facts["historian"] = results["historian"]["facts"]
 
-    # 3. Fact-Checker
     t = trace.now_ms()
     case = CaseFile(fork, event, facts)
     case.precedent = (results.get("historian") or {}).get("history")
@@ -314,7 +311,6 @@ def run(fork: dict, match: dict | None, event: dict, provider: ChatProvider | No
               reviewer="agent" if model and review_error is None else "code",
               review_error=review_error)
 
-    # 4. Editor
     pieces = []
     t = trace.now_ms()
     edited = {}
@@ -332,7 +328,6 @@ def run(fork: dict, match: dict | None, event: dict, provider: ChatProvider | No
                      "repaired" if all(s == "repaired" for s in edited.values()) else "restored")
     trace.add("editor", editor_status, t, edited=edited)
 
-    # 5. Recap Writer
     t = trace.now_ms()
     recap_facts = {"narrator": facts["narrator"], "law": facts["law"],
                    "approved": {p["role"]: p["text"] for p in pieces}}
